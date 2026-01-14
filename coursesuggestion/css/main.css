@@ -1,0 +1,261 @@
+/*
+Main CSS file for the website.
+Contains all the sections and classes. 
+The basic skeleton follows bootstrap CSS.
+
+Created By: Faisal Ashraf.
+
+*/
+
+/*====== GRADIENT BACKGROUND ========
+ background-color: #3272A6;
+ background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#3272A6), to(#fff));
+ background: -webkit-linear-gradient(top, #fff, #3272A6);
+ background: -moz-linear-gradient(top, #fff, #3272A6);
+ background: -ms-linear-gradient(top, #fff, #3272A6);
+ background: -o-linear-gradient(top, #fff, #3272A6);
+*/
+#header{
+	background-color: rgba(40,57,101,.9);
+	color: white;
+	font: 600 18px/24px 'Open Sans',sans-serif;
+	padding: 20px;
+	padding-top: 20px;
+}
+#section1{
+	background-image: url("../img/bg1.jpg");
+	background-color: rgba(40,57,101,.5);
+	background-position: center;
+	background-size: cover;
+	background-repeat:no-repeat;
+	position: relative;
+	overflow: hidden;	
+}
+.form_design{
+    margin-top: 50px;
+	margin-bottom: 50px;
+	margin-left: 25%;
+	width: 50%;
+}
+.title{
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 40px;
+  text-align:center;
+  text-transform: Uppercase;
+  font-weight: 800;
+  font-size: 30px;
+}
+
+.show_list_design{
+margin-left:10%;
+margin-right:10%; 
+border-radius:5px;
+text-align:center;
+}
+
+
+
+#footer{
+	background-color: rgba(40,57,101,.9);
+	color: white;
+	font: 600 12px/14px 'Open Sans',sans-serif;
+	padding: 20px;
+	padding-top: 40px;
+}
+
+/* Theme-aware body backgrounds */
+body{
+	margin:0;
+	tap-color: transparent;
+	font:600 16px/18px 'Open Sans',sans-serif;
+	transition: background 700ms ease, color 450ms ease;
+}
+
+/* Light theme (default) - bluish background with image */
+.theme-light body, .theme-light {
+	background-image: linear-gradient(135deg,#e6f3fb 0%, #cfe8fb 100%), url('../img/bg.jpg');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-blend-mode: overlay;
+	color: #0f1724;
+}
+
+/* Hide any tools/wrench icons in the header on the home page */
+#header .fa-wrench,
+#header .glyphicon-wrench,
+#header .tools-icon { display: none !important; }
+
+/* Dark theme - deep bluish/dark */
+.theme-dark body, .theme-dark {
+	background: linear-gradient(135deg,#071226 0%, #0b2a3b 100%) !important;
+	color: #cbd5e1;
+}
+
+/* Make #section1 transparent so the abstract art in the body shows through */
+#section1{
+	background-image: none;
+	background-color: transparent;
+	position: relative;
+	overflow: hidden;
+	padding: 40px 0;
+}
+
+.theme-light #section1{ background: linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.12)); }
+.theme-dark #section1{ background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.04)); }
+
+/* SITE ABSTRACT ART — full screen decorative canvas */
+.site-abstract{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: -1;
+	overflow: hidden;
+	transition: opacity 800ms ease;
+}
+
+/* Two soft drifting blobs implemented with pseudo elements */
+.site-abstract::before,
+.site-abstract::after{
+	content: '';
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	opacity: 0.9;
+	transform: translate3d(0,0,0);
+	will-change: transform, opacity;
+}
+
+/* Light theme blobs */
+.theme-light .site-abstract::before{
+	width: 520px; height: 520px; left: -12%; top: 8%;
+	background: radial-gradient(circle at 20% 20%, rgba(81, 170, 255, 0.85), rgba(158, 201, 255, 0.4) 55%, rgba(255,255,255,0) 70%);
+	animation: floatX 18s ease-in-out infinite;
+}
+.theme-light .site-abstract::after{
+	width: 700px; height: 700px; right: -18%; bottom: -6%;
+	background: radial-gradient(circle at 80% 80%, rgba(180, 225, 255, 0.9), rgba(210, 240, 255, 0.25) 50%, rgba(255,255,255,0) 72%);
+	animation: floatY 22s ease-in-out infinite;
+}
+
+/* Dark theme blobs */
+.theme-dark .site-abstract::before{
+	width: 520px; height: 520px; left: -6%; top: 6%;
+	background: radial-gradient(circle at 30% 30%, rgba(24, 96, 167, 0.9), rgba(24,96,167,0.32) 55%, rgba(0,0,0,0) 72%);
+	animation: floatX 20s ease-in-out infinite;
+}
+.theme-dark .site-abstract::after{
+	width: 700px; height: 700px; right: -14%; bottom: -8%;
+	background: radial-gradient(circle at 80% 80%, rgba(6, 64, 106, 0.9), rgba(10,40,80,0.3) 50%, rgba(0,0,0,0) 72%);
+	animation: floatY 26s ease-in-out infinite;
+}
+
+@keyframes floatX{
+	0%{ transform: translate3d(0,0,0); opacity: .95; }
+	50%{ transform: translate3d(18px, -22px, 0); opacity: .7; }
+	100%{ transform: translate3d(0,0,0); opacity: .95; }
+}
+@keyframes floatY{
+	0%{ transform: translate3d(0,0,0); opacity: .95; }
+	50%{ transform: translate3d(-24px, 18px, 0); opacity: .72; }
+	100%{ transform: translate3d(0,0,0); opacity: .95; }
+}
+
+/* POLISHED THEME TOGGLE — track and knob */
+.theme-toggle-button{
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	z-index: 99999;
+	width: 68px;
+	height: 38px;
+	padding: 6px;
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,245,255,0.8));
+	box-shadow: 0 6px 22px rgba(15,23,42,0.12), inset 0 1px 0 rgba(255,255,255,0.5);
+	border: none;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 350ms ease, box-shadow 350ms ease, transform 200ms ease;
+	backdrop-filter: blur(4px);
+}
+
+.theme-toggle-button:focus{ outline: 3px solid rgba(79,70,229,0.12); outline-offset: 2px; }
+
+.theme-toggle-button .toggle-track{
+	width: 100%;
+	height: 26px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, rgba(10,20,40,0.04), rgba(10,20,40,0.02));
+	display: flex;
+	align-items: center;
+	padding: 3px;
+	position: relative;
+}
+
+.theme-toggle-button .toggle-knob{
+	width: 20px; height: 20px; border-radius: 999px;
+	background: linear-gradient(180deg, #fff, #e9eef9);
+	box-shadow: 0 4px 10px rgba(8,15,30,0.18);
+	transform: translateX(0);
+	transition: transform 420ms cubic-bezier(.22,.9,.2,1), background 320ms ease, box-shadow 320ms ease;
+	display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+
+.theme-toggle-button .toggle-knob .icon-moon{ display:none; }
+.theme-toggle-button .toggle-knob .icon-sun{ display:block; }
+
+/* When dark mode is active — move knob to the right and change colors */
+.theme-dark .theme-toggle-button{
+	background: linear-gradient(180deg, rgba(8,20,32,0.78), rgba(8,20,32,0.9));
+	box-shadow: 0 8px 28px rgba(2,6,23,0.5);
+}
+
+.theme-dark .theme-toggle-button .toggle-knob{
+	background: linear-gradient(180deg, #0b2a44, #071826);
+	box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+	transform: translateX(30px);
+}
+.theme-dark .theme-toggle-button .toggle-knob .icon-moon{ display:block; }
+.theme-dark .theme-toggle-button .toggle-knob .icon-sun{ display:none; }
+
+/* Small press animation */
+.theme-toggle-button:active{ transform: scale(0.98); }
+
+/* Accessibility: larger focus area on small screens */
+@media (max-width: 420px){
+	.theme-toggle-button{ right: 10px; top: 10px; width: 64px; height: 36px; }
+}
+
+
+*,:after,:before{box-sizing:border-box}
+.clearfix:after,.clearfix:before{content:'';display:table}
+.clearfix:after{clear:both;display:block}
+a{color:inherit;text-decoration:none}
+a:hover{color: #F2674A;text-decoration: none;}
+
+input[type=text], input[type=password]{
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border-radius: 15px;
+}
+
+input[type=button], input[type=submit], input[type=reset] {
+  background-color: #4CAF50;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  padding: 16px 32px;
+  text-decoration: none;
+  margin: 4px 2px;
+  cursor: pointer;
+  margin-left: 40%;
+}
